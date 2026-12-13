@@ -1,4 +1,5 @@
 import csv
+from statistics import median
 import unittest
 from pathlib import Path
 from unittest.mock import patch
@@ -61,6 +62,8 @@ class Switch(unittest.TestCase):
         with (Path(__file__).parents[1] / "results/phase9.csv").open() as f:
             rows = list(csv.DictReader(f))
         self.assertEqual([int(r["loss_pct"]) for r in rows], [5, 10, 20, 30, 40])
+        self.assertEqual(median(float(r["on_s"]) for r in rows), 4.59)
+        self.assertEqual(median(float(r["off_s"]) for r in rows), 7.75)
         for row in rows:
             self.assertEqual((row["before"], row["after"], row["result"]),
                              ("0", "0", "PASS"))

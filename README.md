@@ -43,6 +43,8 @@ In the baseline run, ECU 1 sent **10**, the switch counter advanced from **20 to
 
 [Download the CSV](results/phase9.csv) · [Review the test procedure](src/reliability.py)
 
+Across the five recorded cycles, median activation took **4.59 seconds** and median recovery took **7.75 seconds**. The [offline results test](tests/test_lab.py) recalculates both medians from the CSV.
+
 Before, during and after are five-second monitor packet counts. Activation and recovery measure time from fault application and removal to the observed rule change. Each row represents one trial. The configured loss affects the ECU 2 output, so monitor counts cannot be used to infer receiver loss.
 
 ![OpenFlow verification showing zero copies before, ten during and zero after rule expiry](docs/evidence/openflow.jpg)
