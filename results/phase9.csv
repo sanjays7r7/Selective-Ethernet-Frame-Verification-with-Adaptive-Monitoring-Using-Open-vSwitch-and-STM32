@@ -1,0 +1,6 @@
+loss_pct,before,on_s,during,off_s,after,result
+5,0,3.9,948,7.75,0,PASS
+10,0,3.91,968,8.85,0,PASS
+20,0,5.0,980,11.47,0,PASS
+30,0,4.59,1174,6.79,0,PASS
+40,0,5.04,778,7.29,0,PASS
